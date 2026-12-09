@@ -152,6 +152,11 @@ class Watchdog:
                     log(f"QUEUED {int(q)}s — re-push (queue reset)")
                     ok, out = self.push()
                     log(f"push: {'ok' if ok else 'FAIL'} | {out}")
+                    if ok:
+                        # naya version = nayi queue life; timer reset
+                        self.queued_since = now
+                        time.sleep(30)
+                        continue
                     if not ok and "count of 5" in out:
                         self.nuclear()
                         self.nuclear_done_at = now
