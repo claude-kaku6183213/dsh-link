@@ -1,4 +1,9 @@
 {
  "v": 1,
- "note": "Placeholder. Notebook ke pehle publish ke baad ye file apne aap encrypted payload se replace ho jayegi."
+ "alg": "AES-GCM",
+ "kdf": "PBKDF2-SHA256",
+ "it": 200000,
+ "salt": "dsh-link-v1",
+ "iv": "amMXFEg5UOo9lyNs",
+ "ct": "7U8Kx5SSLQ4Fp/oCAmQ53dGacSbyayhuoQsvAI9IDGT1qqED7B0Zj9YYqPjAk+jlE4at5fuu4a4cPQ93vvmWOpfXAsQc2aPfZxG2Zu0kOTDuTI+z1FSfvsgUHF9Aoy46Dl3DyfWkXoivF2zTI6+2JvUjJNDIP+v3jYlq30JtmGUJEfc1xWxb5fabRk4kG1IxTYQLO6NavondJe9jZlCMMF3hAtK1pWb9jTXBjKuugOhM5KNOSvcr8vLCvGvLq6jOnTULsAXeN+9RfwOs5JBuNj3GM3BxZQW+4+HYvs4tcIGAPB6Q0txqAVyKZ4JqScXrBKp7PBecxXrVrEi8x4ZYda1y0aubpQ=="
 }
