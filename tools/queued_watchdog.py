@@ -54,10 +54,12 @@ class Watchdog:
         mp = os.path.join(push_dir, "kernel-metadata.json")
         if os.path.exists(mp):
             m = json.load(open(mp))
-            if "id_no" in m:
-                m.pop("id_no")
+            dropped = [k for k in ("id_no", "docker_image", "machine_shape") if k in m]
+            if dropped:
+                for k in dropped:
+                    m.pop(k)
                 json.dump(m, open(mp, "w"))
-                log(f"metadata se id_no hata diya ({mp})")
+                log(f"metadata se hata diya ({', '.join(dropped)}) — recreate-safe ({mp})")
 
     # ------------------------------------------------------------ notify
     def tg_notify(self, text):
@@ -158,6 +160,12 @@ class Watchdog:
                 time.sleep(STANDBY_POLL_SEC)
                 continue
             self.running_announced = False
+            if st in ("COMPLETE", "CANCEL_ACKNOWLEDGED", "CANCEL_REQUESTED"):
+                # #3: notebook khud complete/cancel hua (shutdown/handoff/user-stop)
+                # — dobara chalana shutdown ka matlab hi bekaar karta hai.
+                log(f"status {st} — intentional end lag raha hai; watchdog exit (resurrect nahi karta)")
+                self.tg_notify(f"ℹ️ {self.ref}: {st} — watchdog band (dobara chalu karne ke liye dobara launch karo).")
+                return
             log(f"status {st} — method dobara")
             if self.method():
                 self.tg_notify(f"✅ {self.ref} wapas RUNNING (single fresh session).")
